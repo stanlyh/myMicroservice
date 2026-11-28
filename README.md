@@ -60,7 +60,7 @@ Las tablas `Adults` y `Children` tienen las mismas columnas:
 
 ## Requisitos
 
-- .NET SDK 9.0
+- .NET SDK 10.0
 - Python 3.8+
 - Docker (opcional)
 - Recursos de Azure: un namespace de Service Bus con la cola `pickAge`, un topic de adultos y otro de niños (cada uno con la suscripción `S1`), una cuenta de Storage con un contenedor y una base de datos SQL Server.
@@ -151,4 +151,5 @@ Los dos scripts sirven para montar la estructura inicial. No hace falta ejecutar
 - El `Dockerfile` de `PickAge` ejecuta `flask run`, pero `AgeSelector.py` no es una app Flask. Debería ser `CMD ["python3", "AgeSelector.py"]`.
 - A `PickAge/requirements.txt` le falta `python-dotenv`.
 - `AccessData.AddAdult` y `AccessData.AddChild` arman el `INSERT` concatenando texto. Conviene usar parámetros (`SqlParameter`).
-- `PickAge/.env` está versionado. Si tiene credenciales reales, sácalo del repositorio y agrégalo a `.gitignore`.
+- `AddAdult` y `AddChildren` usan `System.Data.SqlClient`, que está obsoleto. Hay que migrar a `Microsoft.Data.SqlClient`.
+- `AddMember` usa `Microsoft.Azure.ServiceBus`, que está obsoleto y arrastra dependencias con vulnerabilidades conocidas (`Newtonsoft.Json` 10.0.3, `System.IdentityModel.Tokens.Jwt` 5.4.0). Hay que migrar a `Azure.Messaging.ServiceBus`, como en `AddAdult`.

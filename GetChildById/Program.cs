@@ -16,7 +16,6 @@ app.UseSwagger();
 app.UseSwaggerUI();
 
 app.MapGet("/Adults/{id}", async (DataContext context, int id) => await context.Children.FindAsync(id))
-.WithName("GetAdultById")
-.WithOpenApi();
+.WithName("GetAdultById");
 
 app.Run();

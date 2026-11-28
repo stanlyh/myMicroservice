@@ -19,7 +19,6 @@ app.UseSwaggerUI();
 async Task<List<Child>> GetChildren(DataContext context) => await context.Children.ToListAsync();
 
 app.MapGet("/Children", async (DataContext context) => await GetChildren(context))
-.WithName("GetChildren")
-.WithOpenApi();
+.WithName("GetChildren");
 
 app.Run();
